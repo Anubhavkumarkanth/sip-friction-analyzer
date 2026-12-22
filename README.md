@@ -110,8 +110,8 @@ public and runs in pure Python, so one request is capped at 3.6 million simulate
 - **One transaction per run** — the simulation and all of its event rows commit together or not at all
 - **A composite index** on the history lookup, evaluated with `EXPLAIN ANALYZE`
   (plans in [`docs/index-evaluation.md`](docs/index-evaluation.md))
-- **Tests** — 55 backend tests (21 for the engine, checked against the closed-form annuity formula,
-  and 34 for the API against a real PostgreSQL), 15 frontend tests, strict TypeScript, ESLint and ruff
+- **Tests** — 58 backend tests (21 for the engine, checked against the closed-form annuity formula,
+  and 37 for the API against a real PostgreSQL), 44 frontend tests, strict TypeScript, ESLint and ruff
 
 ---
 
@@ -208,7 +208,7 @@ export TEST_DATABASE_URL=postgresql+psycopg2://sip_app:<YOUR_PASSWORD>@localhost
 python -m pytest -q
 ```
 
-On Windows PowerShell, set the variable with `$env:TEST_DATABASE_URL = "..."`. Without it the 34
+On Windows PowerShell, set the variable with `$env:TEST_DATABASE_URL = "..."`. Without it the 37
 database tests are skipped and the 21 engine tests still run.
 
 - `test_engine.py` — the compounding, the friction events and the metrics, checked against
